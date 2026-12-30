@@ -16,6 +16,9 @@ function Registration({ onRegistrationSuccess }) {
         duration: ""
     });
 
+    const API_URL = import.meta.env.VITE_API_URL;
+    console.log("API_URL:", API_URL);
+
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -29,7 +32,7 @@ function Registration({ onRegistrationSuccess }) {
         try {
             // Step 1: Register User
             const response = await fetch(
-                "http://localhost:5000/api/register",
+                `${API_URL}/api/register`,
                 {
                     method: "POST",
                     headers: {
@@ -48,7 +51,7 @@ function Registration({ onRegistrationSuccess }) {
 
             // Step 2: Create Fitness Plan
             const planResponse = await fetch(
-                "http://localhost:5000/api/fitness-plan",
+                `${API_URL}/api/fitness-plan`,
                 {
                     method: "POST",
                     headers: {
@@ -73,7 +76,12 @@ function Registration({ onRegistrationSuccess }) {
 
             // Step 3: Success
             alert("Registration and Fitness Plan Successful!");
-            onRegistrationSuccess(formData.fitness_goal, formData.experience);
+
+            onRegistrationSuccess(
+                formData.fitness_goal,
+                formData.experience
+            );
+
             setFormData({
                 full_name: "",
                 email: "",

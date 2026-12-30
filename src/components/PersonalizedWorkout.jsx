@@ -17,7 +17,7 @@ function PersonalizedWorkout({ fitnessGoal, experience }) {
         const fetchWorkouts = async () => {
             try {
                 const response = await fetch(
-                    `http://localhost:5000/api/workout/${encodeURIComponent(fitnessGoal)}/${encodeURIComponent(experience)}`
+                    `${import.meta.env.VITE_API_URL}/api/workout/${encodeURIComponent(fitnessGoal)}/${encodeURIComponent(experience)}`
                 );
 
                 const data = await response.json();

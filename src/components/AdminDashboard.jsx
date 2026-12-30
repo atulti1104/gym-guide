@@ -9,7 +9,7 @@ function AdminDashboard({ onLogout }) {
     useEffect(() => {
         const token = localStorage.getItem("adminToken");
 
-        fetch("http://localhost:5000/api/admin/users", {
+        fetch(`${import.meta.env.VITE_API_URL}/api/admin/users`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
