@@ -1,0 +1,26 @@
+
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+
+# Database backups
+*.sql
+*.sql.gz
+
+# Logs
+*.log
+
+# Build files
+dist/
+build/
+
+# Admin helper scripts
+backend/createAdmin.js
+backend/updateAdminPassword.js
